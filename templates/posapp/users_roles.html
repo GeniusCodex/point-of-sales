@@ -1,0 +1,137 @@
+    {% extends 'posapp/base_manager_dashboard.html' %}
+    {% block content %}
+    
+
+    <main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header + Add button -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Users & Staff</h1>
+          <p class="text-gray-600 mt-1">Manage all accounts across branches (42 total)</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{% url 'posapp:add_users' %}" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-2xl hover:bg-indigo-700 transition flex items-center gap-2 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add New User
+          </a>
+          <button class="px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-2xl hover:bg-gray-50 transition">
+            Export Users (CSV)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-8">
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 relative">
+            <input type="text" placeholder="Search by name, email, role or branch..." 
+                   class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            <svg class="w-6 h-6 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Roles</option>
+            <option>Cashier</option>
+            <option>Manager</option>
+            <option>Admin</option>
+          </select>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Branches</option>
+            <option>Abuja Central</option>
+            <option>Kaduna Central</option>
+            <option>Lagos Island</option>
+            <option>Port Harcourt</option>
+          </select>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Suspended</option>
+            <option>Pending</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1100px]">
+            <thead class="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Name</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Email</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Role</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Branch</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Status</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Last Login</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              {% for user in staff %}
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-medium">FA</div>
+                    <div>
+                      <p class="font-medium text-gray-900">{{ user.username }}</p>
+                      <p class="text-xs text-gray-500">{{ user.role }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-5 text-gray-600">{{ user.email }}</td>                
+                {% if user.role == 'cashier' %}
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Cashier</span>
+                </td>
+                {% elif user.role == 'manager' %}
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs rounded-full">Manager</span>
+                </td>
+                {% elif user.role == 'admin' %}
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">Admin</span>
+                </td>
+                {% endif %}
+                <td class="px-6 py-5 text-gray-600">Abuja Central</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                </td>
+                <td class="px-6 py-5 text-center text-gray-500 text-xs">Today, 14:32</td>
+                <td class="px-6 py-5 text-center space-x-4">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Edit</button>
+                  <button class="text-red-600 hover:text-red-800 font-medium text-sm">Suspend</button>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination (static UI) -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 text-sm text-gray-600">
+        <p>Showing <span class="font-medium text-gray-900">1–10</span> of <span class="font-medium text-gray-900">42</span> users</p>
+
+        <div class="flex items-center gap-2">
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">← Previous</button>
+          <button class="px-4 py-2 bg-indigo-600 text-white rounded-xl">1</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">2</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">Next →</button>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="mt-12 text-center text-sm text-gray-500">
+        Admin actions on users are fully audited • Suspended users cannot log in
+      </div>
+
+    </div>
+  </main>
+{% endblock content %}

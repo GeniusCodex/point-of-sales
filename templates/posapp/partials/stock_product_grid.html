@@ -1,0 +1,19 @@
+{% load humanize %}
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 max-h-[520px] overflow-y-auto p-1">
+    {% for product in products%}
+    <button hx-post="{% url 'posapp:add_stock' product.id %}" hx-target="#cart" hx-swap="innerHTML" class="product-card bg-white border border-gray-200 rounded-2xl p-5 cursor-pointer">
+        <div class="flex gap-4">
+            <div class="text-5xl w-16 h-16 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded-2xl">🥤</div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-gray-900 leading-tight">{{ product.name }}</p>
+                    <p class="text-xs text-gray-500 mt-1">{{product.name}}-500 • ₦{{ product.price|intcomma }}</p>
+                    <p class="text-sm mt-3">Stock: <span class="font-semibold text-emerald-600">{{ product.stock }}</span></p>
+                </div>
+        </div>
+    </button>
+    {% empty %}
+    <p class="col-span-full text-center text-gray-500">
+    No products found.
+    </p>
+    {% endfor %}
+</div>

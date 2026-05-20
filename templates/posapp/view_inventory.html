@@ -1,0 +1,74 @@
+{% extends 'posapp/base_manager_dashboard.html' %}
+  
+
+  {% block title %}
+  <title>POS • View Inventory</title>
+  {% endblock title %}
+    {% block style %}
+    .stock-low { background-color: #fef2f2; }
+    .stock-medium { background-color: #fefce8; }
+    {% endblock style %}
+    {% block content %}
+  <main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Inventory</h1>
+          <p class="text-gray-600 mt-1">Manage and monitor all products in stock</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{% url 'posapp:stock'%}" 
+                  class="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-2xl hover:bg-emerald-700 transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+            Add Stock
+          </a>
+          <button class="px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-2xl hover:bg-gray-50 transition">
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-6">
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 relative">
+            <input name="q" value="{{ query }}" type="text" id="search" placeholder="Search by name, SKU or category..."
+                    hx-get="{% url 'posapp:view_inventory' %}" 
+                    hx-trigger="keyup changed delay:300ms"
+                    hx-target="#product_table"
+                    hx-swap="innerHTML"
+                   class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            <svg class="w-6 h-6 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option value="">All Categories</option>
+            <option>Drinks</option>
+            <option>Snacks</option>
+            <option>Groceries</option>
+            <option>Household</option>
+          </select>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option value="">Stock Status</option>
+            <option>Low Stock (≤ 30)</option>
+            <option>Medium Stock</option>
+            <option>Well Stocked</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product_table">
+        {% include "posapp/partials/product_table.html" %}
+      </div>
+
+      <!-- Footer Info -->
+      <div class="mt-6 text-center text-xs text-gray-500">
+        Showing 4 of 87 products • Low stock items highlighted in red
+      </div>
+    </div>
+  </main>
+  {% endblock content %}

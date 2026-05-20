@@ -1,0 +1,124 @@
+{% extends 'posapp/base_manager_dashboard.html' %}
+  {% load humanize %}
+    {% block content %}
+    <main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="mb-10">
+        <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+        <p class="text-gray-600 mt-1">Full system control • All branches • March 2026</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 card-hover">
+          <p class="text-sm font-medium text-gray-500">Total Revenue</p>
+          <p class="text-4xl font-bold text-gray-900 mt-3">₦{{ revenue|intcomma }}</p>
+          <p class="text-green-600 text-sm mt-2">↑ 28.4% this month</p>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 card-hover">
+          <p class="text-sm font-medium text-gray-500">Active Branches</p>
+          <p class="text-4xl font-bold text-gray-900 mt-3">7</p>
+          <p class="text-gray-600 text-sm mt-2">All locations online</p>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 card-hover">
+          <p class="text-sm font-medium text-gray-500">Total Users</p>
+          <p class="text-4xl font-bold text-gray-900 mt-3">{{ total_users }}</p>
+          <p class="text-gray-600 text-sm mt-2">{{ total_managers }} Managers • {{ total_cashiers }} Cashiers</p>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 card-hover">
+          <p class="text-sm font-medium text-gray-500">Pending Refunds</p>
+          <p class="text-4xl font-bold text-amber-600 mt-3">₦92,400</p>
+          <p class="text-amber-600 text-sm mt-2">5 requests awaiting</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions – now expanded with all major admin destinations -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 mb-12">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-8">Quick Access</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Core Admin Sections -->
+          <a href="#" class="flex flex-col items-center gap-4 p-6 bg-indigo-50 hover:bg-indigo-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Dashboard</p>
+              <p class="text-sm text-gray-500">Overview</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:branches' %}" class="flex flex-col items-center gap-4 p-6 bg-green-50 hover:bg-green-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h-4m-6 0H5" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Branches</p>
+              <p class="text-sm text-gray-500">Manage locations</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:users_roles' %}" class="flex flex-col items-center gap-4 p-6 bg-blue-50 hover:bg-blue-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Users & Staff</p>
+              <p class="text-sm text-gray-500">Manage accounts</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:product_management' %}" class="flex flex-col items-center gap-4 p-6 bg-purple-50 hover:bg-purple-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-4a2 2 0 00-2 2v3m-4-5v5m-4-5v5" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Products</p>
+              <p class="text-sm text-gray-500">Catalog & pricing</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:view_inventory' %}" class="flex flex-col items-center gap-4 p-6 bg-amber-50 hover:bg-amber-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Inventory</p>
+              <p class="text-sm text-gray-500">Stock levels</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:view_orders' %}" class="flex flex-col items-center gap-4 p-6 bg-cyan-50 hover:bg-cyan-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Sales & Orders</p>
+              <p class="text-sm text-gray-500">All transactions</p>
+            </div>
+          </a>
+
+          <a href="#" class="flex flex-col items-center gap-4 p-6 bg-rose-50 hover:bg-rose-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Refunds</p>
+              <p class="text-sm text-gray-500">Approvals & history</p>
+            </div>
+          </a>
+
+          <a href="{% url 'posapp:view_reports' %}" class="flex flex-col items-center gap-4 p-6 bg-teal-50 hover:bg-teal-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Reports</p>
+              <p class="text-sm text-gray-500">Analytics & exports</p>
+            </div>
+          </a>
+
+          <a href="#" class="flex flex-col items-center gap-4 p-6 bg-violet-50 hover:bg-violet-100 rounded-2xl transition text-center card-hover">
+            <svg class="w-10 h-10 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37zM15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <div>
+              <p class="font-semibold text-gray-900">Settings</p>
+              <p class="text-sm text-gray-500">Global config</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Rest of your dashboard content (KPI cards, charts, recent activity, pending tasks, etc.) -->
+      <!-- Paste your original content here -->
+
+      <div class="mt-12 text-center text-sm text-gray-500">
+        Quick actions give you instant access to all major admin areas • All changes are logged
+      </div>
+    </div>
+  </main>
+  {% endblock content %}

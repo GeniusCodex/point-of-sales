@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POS • Dashboard - Abuja Central</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
+
+  <!-- Top Bar / Header -->
+  <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Left: Branch + User -->
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+              AC
+            </div>
+            <div>
+              <p class="text-sm font-medium">Abuja Central</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Main Store</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: User, Time, Actions -->
+        <div class="flex items-center space-x-6">
+          <div class="text-right">
+            <p class="text-sm font-medium">Adeoye A.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Cashier #03</p>
+          </div>
+          <button class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </button>
+          <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+            <!-- Icons same as login page -->
+            <svg id="sun" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+
+    <!-- Quick Stats Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm">
+        <p class="text-sm text-gray-500 dark:text-gray-400">Today's Sales</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-1">₦1,284,650</p>
+        <p class="text-sm mt-1 text-green-600 dark:text-green-400">+18.2% from yesterday</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm">
+        <p class="text-sm text-gray-500 dark:text-gray-400">Transactions</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-1">142</p>
+        <p class="text-sm mt-1 text-gray-500 dark:text-gray-400">Avg ₦9,046 per sale</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm">
+        <p class="text-sm text-gray-500 dark:text-gray-400">Open Tabs</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-1 text-amber-600 dark:text-amber-400">7</p>
+        <p class="text-sm mt-1 text-gray-500 dark:text-gray-400">₦428,900 pending</p>
+      </div>
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm">
+        <p class="text-sm text-gray-500 dark:text-gray-400">Cash in Drawer</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-1">₦675,200</p>
+        <p class="text-sm mt-1 text-gray-500 dark:text-gray-400">Expected close: ₦892k</p>
+      </div>
+    </div>
+
+    <!-- Action Buttons - Prominent -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+      <button class="group bg-gradient-to-br from-indigo-600 to-violet-700 hover:from-indigo-700 hover:to-violet-800 text-white rounded-2xl p-8 shadow-xl shadow-indigo-500/20 transition-all duration-300 flex flex-col items-center justify-center h-48 lg:h-56 focus:outline-none focus:ring-4 focus:ring-indigo-500/50">
+        <svg class="w-16 h-16 mb-4 opacity-90 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span class="text-xl lg:text-2xl font-semibold">New Sale</span>
+        <span class="text-sm opacity-80 mt-1">Start transaction (F2)</span>
+      </button>
+
+      <button class="group bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center h-48 lg:h-56 focus:outline-none focus:ring-4 focus:ring-indigo-500/30">
+        <svg class="w-14 h-14 mb-4 text-gray-600 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-xl lg:text-2xl font-semibold">Open Tabs</span>
+        <span class="text-sm text-gray-500 dark:text-gray-400 mt-1">7 active • View / Close</span>
+      </button>
+
+      <button class="group bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center h-48 lg:h-56 focus:outline-none focus:ring-4 focus:ring-indigo-500/30">
+        <svg class="w-14 h-14 mb-4 text-gray-600 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span class="text-xl lg:text-2xl font-semibold">Quick Checkout</span>
+        <span class="text-sm text-gray-500 dark:text-gray-400 mt-1">Scan / Enter items fast</span>
+      </button>
+    </div>
+
+    <!-- Recent Activity / Products Quick Access -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Left: Recent Transactions -->
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+          <h2 class="text-lg font-semibold">Recent Sales</h2>
+          <a href="#" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">View all</a>
+        </div>
+        <div class="divide-y divide-gray-200 dark:divide-gray-800">
+          <div class="px-6 py-4 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
+            <div>
+              <p class="font-medium">Order #3842 • Adebayo T.</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">3 items • 10:42 AM</p>
+            </div>
+            <p class="font-semibold text-green-600 dark:text-green-400">₦128,500</p>
+          </div>
+          <!-- Add 3-4 more rows in real implementation -->
+        </div>
+      </div>
+
+      <!-- Right: Quick Product Search / Popular Items -->
+      <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+          <h2 class="text-lg font-semibold">Quick Find Product</h2>
+        </div>
+        <div class="p-6">
+          <input
+            type="text"
+            placeholder="Search products (barcode, name, SKU...)"
+            class="w-full rounded-lg border-0 py-3.5 px-4 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 ring-1 ring-inset ring-gray-300 dark:ring-gray-700 focus:ring-2 focus:ring-indigo-600 dark:focus:ring-indigo-500 placeholder:text-gray-500 dark:placeholder:text-gray-400"
+          />
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <!-- Example popular / quick-access items -->
+            <button class="bg-gray-50 dark:bg-gray-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 border border-gray-200 dark:border-gray-700 rounded-lg p-4 text-center transition">
+              <p class="font-medium">iPhone 14 Pro</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">₦950,000</p>
+            </button>
+            <!-- Repeat for more -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Action Bar (mobile / tablet) -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 lg:hidden">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center justify-around h-16">
+        <button class="flex flex-col items-center text-indigo-600 dark:text-indigo-400">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="text-xs mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="text-xs mt-1">Cart</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08 .402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-xs mt-1">Reports</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Theme toggle (same as login)
+    const themeToggle = document.getElementById('themeToggle');
+    const sun = document.getElementById('sun');
+    const moon = document.getElementById('moon');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      sun.classList.toggle('hidden');
+      moon.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

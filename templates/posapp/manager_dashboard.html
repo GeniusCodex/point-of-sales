@@ -1,0 +1,254 @@
+{% extends 'posapp/base_manager_dashboard.html' %} 
+{% load humanize %}
+{% block content %}
+
+<!-- Main Content -->
+<main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+      <p class="text-sm font-medium text-gray-500">Today's Sales</p>
+      <p class="text-3xl font-bold text-gray-900 mt-2">₦{{ revenue_today|intcomma }}</p>
+      <p class="text-sm text-green-600 mt-1">+18.2% from yesterday</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+      <p class="text-sm font-medium text-gray-500">Orders Today</p>
+      <p class="text-3xl font-bold text-gray-900 mt-2">
+        {{ total_sales_today }}
+      </p>
+      <p class="text-sm text-gray-600 mt-1">Avg ₦1,750 per order</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+      <p class="text-sm font-medium text-gray-500">Low Stock Items</p>
+      <p class="text-3xl font-bold text-amber-600 mt-2">
+        {{ total_low_stock }}
+      </p>
+      <p class="text-sm text-amber-600 mt-1">Action required</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+      <p class="text-sm font-medium text-gray-500">Refunds Today</p>
+      <p class="text-3xl font-bold text-red-600 mt-2">₦4,200</p>
+      <p class="text-sm text-gray-600 mt-1">3 transactions</p>
+    </div>
+  </div>
+
+  <!-- Two-Column Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left: Charts & Reports (2/3) -->
+    <div class="lg:col-span-2 space-y-6">
+      <!-- Sales Overview Card -->
+      <div
+        class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div
+          class="px-6 py-5 border-b border-gray-100 flex items-center justify-between"
+        >
+          <h2 class="text-lg font-semibold text-gray-900">
+            Sales Overview (Last 7 Days)
+          </h2>
+          <button
+            class="text-sm text-indigo-600 hover:text-indigo-800 font-medium"
+          >
+            View Full Report
+          </button>
+        </div>
+        <div class="p-6">
+          <!-- Placeholder for chart (use Chart.js / ApexCharts in real app) -->
+          <div
+            class="h-64 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400"
+          >
+            <canvas id="revenueChart"></canvas>
+          </div>
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div>
+              <p class="text-2xl font-bold text-indigo-600">₦1.42M</p>
+              <p class="text-xs text-gray-500 mt-1">Week Total</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-green-600">+24%</p>
+              <p class="text-xs text-gray-500 mt-1">vs Last Week</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-gray-900">812</p>
+              <p class="text-xs text-gray-500 mt-1">Orders</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-amber-600">₦1,750</p>
+              <p class="text-xs text-gray-500 mt-1">Avg Order</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div
+        class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+      >
+        <div class="px-6 py-5 border-b border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900">Recent Activity</h2>
+        </div>
+        <div class="divide-y divide-gray-100">
+          {% for log in logs %}
+          <div class="px-6 py-4 flex items-center justify-between">
+            <div>
+              <p class="font-medium text-gray-900">{{ log.note }}</p>
+              <p class="text-sm text-gray-500 mt-0.5">
+                {{ log.created_by.role }}: {{ log.created_by }}
+              </p>
+            </div>
+            <span class="text-xs text-gray-500"
+              >{{ log.created_at|timesince }} ago</span
+            >
+          </div>
+          {% empty %}
+
+          <p class="text-sm text-gray-500">No activity today</p>
+
+          {% endfor %}
+
+          <!-- Add more rows -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Quick Actions & Insights (1/3) -->
+    <div class="space-y-6">
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <button
+            class="py-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium rounded-xl transition flex flex-col items-center justify-center gap-2"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
+            </svg>
+            Approve Refund
+          </button>
+          <a
+            href="{% url 'posapp:stock' %}"
+            class="py-4 bg-green-50 hover:bg-green-100 text-green-700 font-medium rounded-xl transition flex flex-col items-center justify-center gap-2"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+              />
+            </svg>
+            Add Stock
+          </a>
+          <a
+            href="{% url 'posapp:view_inventory' %}"
+            class="py-4 bg-amber-50 hover:bg-amber-100 text-amber-700 font-medium rounded-xl transition flex flex-col items-center justify-center gap-2"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 9V7a5 5 0 00-10 0v2m-2 0h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"
+              />
+            </svg>
+            View Inventory
+          </a>
+          <a
+            href="{% url 'posapp:product_management' %}"
+            class="py-4 bg-purple-50 hover:bg-purple-100 text-purple-700 font-medium rounded-xl transition flex flex-col items-center justify-center gap-2"
+          >
+            <svg
+              class="w-6 h-6 text-purple-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-4a2 2 0 00-2 2v3m-4-5v5m-4-5v5"
+              />
+            </svg>
+            View Products
+          </a>
+        </div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">
+          Top Products Today
+        </h2>
+        <div class="space-y-4">
+          {% for product in top_products %}
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🥤</span>
+              <div>
+                <p class="font-medium">{{ product.product__name }}</p>
+                <p class="text-sm text-gray-500">
+                  {{ product.total_sold }} sold
+                </p>
+              </div>
+            </div>
+            <p class="font-semibold text-indigo-600">
+              ₦{{ product.total_price }}
+            </p>
+          </div>
+          {% empty %}
+
+          <p class="text-sm text-gray-500">No sales today</p>
+
+          {% endfor %}
+          <!-- Add 4-5 more -->
+        </div>
+      </div>
+
+      <!-- Staff Performance Quick View -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">
+          Staff Performance
+        </h2>
+        <div class="space-y-3">
+          {% for cashier in cashier_performance %}
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600"
+              >{{ cashier.cashier__username }} (Cashier)</span
+            >
+            <span class="font-medium"
+              >₦{{ cashier.revenue }} • {{ cashier.orders }} orders</span
+            >
+          </div>
+          {% empty %}
+
+          <p class="text-gray-500 text-sm">No staff performance</p>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+{% endblock content %}

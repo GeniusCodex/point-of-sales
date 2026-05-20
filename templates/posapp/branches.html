@@ -1,0 +1,185 @@
+{% extends 'posapp/base_manager_dashboard.html' %}
+{% block content %}
+
+<main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header + Add button -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Branches</h1>
+          <p class="text-gray-600 mt-1">Manage all store locations (7 active branches)</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-2xl hover:bg-indigo-700 transition flex items-center gap-2 shadow-sm">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add New Branch
+          </button>
+          <button class="px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-2xl hover:bg-gray-50 transition">
+            Export Branches (CSV)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-8">
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 relative">
+            <input type="text" placeholder="Search by name, city, manager..." 
+                   class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            <svg class="w-6 h-6 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+            <option>Opening Soon</option>
+          </select>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Regions</option>
+            <option>North Central</option>
+            <option>South West</option>
+            <option>South South</option>
+            <option>North West</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Branches Table -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1000px]">
+            <thead class="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Branch Name</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Location</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Manager</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Status</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Revenue (This Month)</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Orders</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold">AC</div>
+                    <div>
+                      <p class="font-medium text-gray-900">Abuja Central</p>
+                      <p class="text-xs text-gray-500">Main Branch</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-5 text-gray-600">Plot 123, Central Business District, Abuja</td>
+                <td class="px-6 py-5">Adeoye Daniel</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                </td>
+                <td class="px-6 py-5 text-center font-semibold text-indigo-600">₦3,210,450</td>
+                <td class="px-6 py-5 text-center">1,842</td>
+                <td class="px-6 py-5 text-center space-x-4">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Edit</button>
+                  <button class="text-red-600 hover:text-red-800 font-medium text-sm">Deactivate</button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold">KC</div>
+                    <div>
+                      <p class="font-medium text-gray-900">Kaduna Central</p>
+                      <p class="text-xs text-gray-500">Northern Hub</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-5 text-gray-600">No. 45 Ahmadu Bello Way, Kaduna</td>
+                <td class="px-6 py-5">Kabir Musa</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                </td>
+                <td class="px-6 py-5 text-center font-semibold text-indigo-600">₦2,145,800</td>
+                <td class="px-6 py-5 text-center">1,204</td>
+                <td class="px-6 py-5 text-center space-x-4">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Edit</button>
+                  <button class="text-red-600 hover:text-red-800 font-medium text-sm">Deactivate</button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold">LI</div>
+                    <div>
+                      <p class="font-medium text-gray-900">Lagos Island</p>
+                      <p class="text-xs text-gray-500">Commercial Hub</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-5 text-gray-600">Marina, Lagos Island, Lagos</td>
+                <td class="px-6 py-5">Aisha Ibrahim</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                </td>
+                <td class="px-6 py-5 text-center font-semibold text-indigo-600">₦1,820,000</td>
+                <td class="px-6 py-5 text-center">912</td>
+                <td class="px-6 py-5 text-center space-x-4">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Edit</button>
+                  <button class="text-red-600 hover:text-red-800 font-medium text-sm">Deactivate</button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-bold">PH</div>
+                    <div>
+                      <p class="font-medium text-gray-900">Port Harcourt</p>
+                      <p class="text-xs text-gray-500">New Branch</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-5 text-gray-600">GRA Phase 2, Port Harcourt, Rivers</td>
+                <td class="px-6 py-5">Pending Assignment</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">Opening Soon</span>
+                </td>
+                <td class="px-6 py-5 text-center font-semibold text-gray-400">₦0</td>
+                <td class="px-6 py-5 text-center">0</td>
+                <td class="px-6 py-5 text-center space-x-4">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Edit</button>
+                  <button class="text-green-600 hover:text-green-800 font-medium text-sm">Activate</button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination (static UI) -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 text-sm text-gray-600">
+        <p>Showing <span class="font-medium text-gray-900">1–10</span> of <span class="font-medium text-gray-900">7</span> branches</p>
+
+        <div class="flex items-center gap-2">
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">← Previous</button>
+          <button class="px-4 py-2 bg-indigo-600 text-white rounded-xl">1</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">Next →</button>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="mt-12 text-center text-sm text-gray-500">
+        Branch performance is updated in real-time • Revenue figures exclude refunds
+      </div>
+
+    </div>
+  </main>
+
+
+{% endblock content %}

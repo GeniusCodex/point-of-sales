@@ -1,0 +1,117 @@
+{% extends 'posapp/base_manager_dashboard.html' %}
+  {% load humanize %}
+  {% block title %}
+  <title>POS • All Orders</title>
+  {% endblock title %}
+
+{% block content %}
+  <main class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">All Orders</h1>
+          <p class="text-gray-600 mt-1">View and search complete order history</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-2xl hover:bg-indigo-700 transition shadow-sm">
+            Export Orders (CSV)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="md:col-span-2 relative">
+            <input type="text" placeholder="Search by order ID, customer name, cashier..." 
+                   class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            <svg class="w-6 h-6 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Time</option>
+            <option>Today</option>
+            <option>Yesterday</option>
+            <option>Last 7 Days</option>
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>Custom Range</option>
+          </select>
+
+          <select class="px-5 py-3.5 rounded-2xl border border-gray-300 focus:border-indigo-500 bg-white">
+            <option>All Status</option>
+            <option>Completed</option>
+            <option>Refunded</option>
+            <option>Voided</option>
+            <option>Pending Refund</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1100px]">
+            <thead class="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Order ID</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Date & Time</th>
+                <th class="px-6 py-5 text-left text-sm font-medium text-gray-500">Cashier</th>
+                <!--<th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Items</th>-->
+                <th class="px-6 py-5 text-right text-sm font-medium text-gray-500">Total</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Payment</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Status</th>
+                <th class="px-6 py-5 text-center text-sm font-medium text-gray-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              {% for sale in orders%}
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-6 py-5 font-medium text-gray-900">#INV-{{ sale.id|stringformat:"05d" }}</td>
+                <td class="px-6 py-5 text-gray-600">{{ sale.created_at|date:"M d, Y H:i" }}</td>
+                <td class="px-6 py-5">{{ sale.cashier|default:"—" }}</td>
+                <!--<td class="px-6 py-5 text-center">3</td>-->
+                <td class="px-6 py-5 text-right font-semibold text-gray-900">₦{{ sale.total|intcomma }}</td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">{{ sale.payment_method }}</span>
+                </td>
+                <td class="px-6 py-5 text-center">
+                  <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full">Completed</span>
+                </td>
+                <td class="px-6 py-5 text-center">
+                  <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">View</button>
+                </td>
+              </tr>
+              {% empty %}
+                <tr>
+                    <td colspan="4" class="p-6 text-center text-gray-500">
+                    No receipts yet.
+                    </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination (static UI) -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 text-sm text-gray-600">
+        <p>Showing <span class="font-medium text-gray-900">1–10</span> of <span class="font-medium text-gray-900">847</span> orders</p>
+
+        <div class="flex items-center gap-2">
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">← Previous</button>
+          <button class="px-4 py-2 bg-indigo-600 text-white rounded-xl">1</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">2</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">3</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition">Next →</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  {% endblock content %}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  {% block title %}
+  {% if request.user.role == 'manager' %}
+  <title>POS • Manager Dashboard</title>
+  {% elif request.user.role == 'admin' %}
+  <title>POS • Admin Dashboard</title>
+  {% endif %}
+  {% endblock title %}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    button, input { touch-action: manipulation; }
+
+    {% block style %}
+
+    {% endblock style %}
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-gray-50">
+
+  {% if request.user.role == 'manager' %}
+  <!-- Top Bar for Manager -->
+  <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Left: Logo + Branch -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-lg font-semibold text-gray-900">Retail POS</h1>
+            <p class="text-xs text-gray-500">{{ request.user.business.name }} • Manager</p>
+          </div>
+        </div>
+
+        <!-- Center / Right on desktop -->
+        <div class="flex items-center gap-4 md:gap-6 text-sm">
+
+          <!-- Clock (hidden on very small screens) -->
+          <div class="hidden sm:flex items-center gap-2 text-gray-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="clock" class="font-medium">09:45 PM</span>
+          </div>
+
+          <!-- User Info -->
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline font-medium text-indigo-700 truncate max-w-[180px]">
+              {{ request.user.email }}
+            </span>
+            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">{{ request.user.role }}</span>
+          </div>
+
+          <!-- Notification -->
+          <button class="p-2 text-gray-500 hover:text-gray-700 rounded-xl hover:bg-gray-100 transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </button>
+
+          <!-- Quick Actions Button -->
+          <button class="hidden sm:block px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition shadow-sm">
+            Quick Actions
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn"
+          class="md:hidden p-2 text-gray-600 hover:text-gray-900 rounded-xl hover:bg-gray-100 transition">
+          <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (Slide-in) -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-black/60 z-50 md:hidden">
+      <div class="bg-white w-72 h-full ml-auto shadow-2xl transform transition-transform duration-300">
+        <div class="p-6 border-b flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-semibold">Retail POS</h1>
+              <p class="text-sm text-gray-800">{{ request.user.business.name }}</p>
+              <p class="text-xs text-gray-500">Manager View</p>
+            </div>
+          </div>
+          <button id="close-mobile-menu" class="p-2 text-gray-500 hover:text-gray-700">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div class="flex items-center gap-3 text-gray-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span id="mobile-clock" class="font-medium"></span>
+          </div>
+
+          <div class="pt-4 border-t">
+            <p class="text-sm text-gray-500 mb-2">{{ request.user.role }}</p>
+            <p class="font-medium text-gray-900">{{ request.user.email }}</p>
+          </div>
+
+          <button class="w-full py-3 bg-indigo-600 text-white font-medium rounded-2xl hover:bg-indigo-700 transition">
+            Quick Actions
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  {% else %}
+
+  <!-- Top Bar for admin -->
+  <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Left: Logo + Branch -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-lg font-semibold text-gray-900">Retail POS</h1>
+            <p class="text-xs text-gray-500">{{ request.user.business.name }} • {{ request.user.role}}</p>
+          </div>
+        </div>
+
+        <!-- Center / Right on desktop -->
+        <div class="flex items-center gap-4 md:gap-6 text-sm">
+
+          <!-- Clock (hidden on very small screens) -->
+          <div class="hidden sm:flex items-center gap-2 text-gray-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="clock" class="font-medium">09:45 PM</span>
+          </div>
+
+          <!-- User Info -->
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline font-medium text-indigo-700 truncate max-w-[180px]">
+              {{ request.user.email }}
+            </span>
+            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">{{ request.user.role }}</span>
+          </div>
+
+          <!-- Notification -->
+          <button class="p-2 text-gray-500 hover:text-gray-700 rounded-xl hover:bg-gray-100 transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </button>
+
+          <!-- Quick Actions Button -->
+          <button class="hidden sm:block px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition shadow-sm">
+            Quick Actions
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn"
+          class="md:hidden p-2 text-gray-600 hover:text-gray-900 rounded-xl hover:bg-gray-100 transition">
+          <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (Slide-in) -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-black/60 z-50 md:hidden">
+      <div class="bg-white w-72 h-full ml-auto shadow-2xl transform transition-transform duration-300">
+        <div class="p-6 border-b flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a5 5 0 00-10 0v2m-2 0h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-semibold">Retail POS</h1>
+              <p class="text-xs text-gray-500">Admin View</p>
+            </div>
+          </div>
+          <button id="close-mobile-menu" class="p-2 text-gray-500 hover:text-gray-700">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div class="flex items-center gap-3 text-gray-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span id="mobile-clock" class="font-medium"></span>
+          </div>
+
+          <div class="pt-4 border-t">
+            <p class="text-sm text-gray-500 mb-2">{{ request.user.role }}</p>
+            <p class="font-medium text-gray-900">{{ request.user.email }}</p>
+          </div>
+
+          <button class="w-full py-3 bg-indigo-600 text-white font-medium rounded-2xl hover:bg-indigo-700 transition">
+            Quick Actions
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+
+  {% block content %}
+
+  {% endblock content %}
+  
+  <script>
+    // Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true, hour: 'numeric', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+  {% block script %}
+  
+
+  <script>
+    const ctx = document.getElementById('revenueChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Daily Revenue',
+                data: {{ data|safe }},
+                borderWidth: 2,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+  </script>
+
+<!-- Add this before  -->
+
+  <script>
+    // Live image preview
+    document.getElementById('id_image').addEventListener('change', function(e) {
+      const preview = document.getElementById('imagePreview');
+      const file = e.target.files[0];
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          preview.innerHTML = `<img src="${event.target.result}" class="w-full h-full object-cover">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script> 
+  {% endblock script %}
+  <script>
+  // Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeBtn = document.getElementById('close-mobile-menu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.querySelector('div').style.transform = 'translateX(0)';
+        });
+      }
+
+      if (closeBtn && mobileMenu) {
+        closeBtn.addEventListener('click', () => {
+          const panel = mobileMenu.querySelector('div');
+          panel.style.transform = 'translateX(100%)';
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 300);
+        });
+      }
+
+      // Close menu when clicking outside the panel
+      if (mobileMenu) {
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu) {
+            const panel = mobileMenu.querySelector('div');
+            panel.style.transform = 'translateX(100%)';
+            setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+          }
+        });
+      }
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RetailFlow POS • Smart Point of Sale for Growing Businesses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-bg {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">R</div>
+          <div>
+            <span class="font-bold text-2xl tracking-tight">RetailFlow</span>
+            <span class="text-xs text-gray-500 block -mt-1">POS</span>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#features" class="hover:text-indigo-600 transition">Features</a>
+          <a href="#pricing" class="hover:text-indigo-600 transition">Pricing</a>
+          <a href="#testimonials" class="hover:text-indigo-600 transition">Testimonials</a>
+        </div>
+
+        <!-- Desktop Buttons -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="{% url 'userauths:login' %}" class="text-gray-600 hover:text-gray-900 font-medium px-4 py-2">Log in</a>
+          <a href="{% url 'userauths:register' %}" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl transition">
+            Start Free Trial
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn" class="md:hidden p-3 text-gray-700">
+          <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t py-8">
+        <div class="flex flex-col gap-6 px-6 text-base font-medium">
+          <a href="#features" class="hover:text-indigo-600 py-2">Features</a>
+          <a href="#pricing" class="hover:text-indigo-600 py-2">Pricing</a>
+          <a href="#testimonials" class="hover:text-indigo-600 py-2">Testimonials</a>
+          
+          <div class="pt-6 border-t flex flex-col gap-4">
+            <a href="{% url 'userauths:login' %}" class="text-gray-600 font-medium py-3">Log in</a>
+            <a href="{% url 'userauths:register' %}" class="px-8 py-4 bg-indigo-600 text-white font-semibold rounded-3xl text-center text-lg">
+              Start Free Trial
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-bg text-white py-16 lg:py-24">
+    <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2.5 rounded-3xl text-sm">
+            <span class="bg-green-400 w-2.5 h-2.5 rounded-full animate-pulse"></span>
+            Trusted by 1,200+ Nigerian businesses
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tighter">
+            Run your retail business<br>
+            <span class="text-indigo-200">faster, smarter, easier</span>
+          </h1>
+          
+          <p class="text-lg sm:text-xl text-indigo-100 max-w-lg">
+            Powerful cloud POS system for single or multi-branch stores. Real-time inventory, sales reports, and staff management.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <a href="#" 
+               class="px-8 py-4 bg-white text-indigo-700 font-semibold rounded-3xl text-center text-lg hover:bg-gray-100 transition shadow-sm">
+              Start 14-Day Free Trial
+            </a>
+            <a href="#demo" 
+               class="px-8 py-4 border-2 border-white/80 hover:border-white font-semibold rounded-3xl text-center text-lg transition">
+              Watch 2-min Demo
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 text-sm pt-2">
+            <div>No credit card required</div>
+            <div>★★★★☆ <span class="text-indigo-200">(4.9/5)</span></div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="relative mt-10 lg:mt-0">
+          <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-3 sm:p-4 shadow-2xl border border-white/20">
+            <img src="https://picsum.photos/id/1015/800/520" 
+                 alt="RetailFlow POS Dashboard" 
+                 class="rounded-2xl shadow-xl w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-white">
+    <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-16">
+        <span class="text-indigo-600 font-semibold tracking-widest text-sm">POWERFUL FEATURES</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Everything you need to grow your business</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📊</div>
+          <h3 class="text-2xl font-semibold mb-3">Real-time Dashboard</h3>
+          <p class="text-gray-600">Live sales overview, revenue tracking, and instant alerts.</p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📦</div>
+          <h3 class="text-2xl font-semibold mb-3">Smart Inventory</h3>
+          <p class="text-gray-600">Automatic stock management, low-stock alerts & barcode support.</p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🏬</div>
+          <h3 class="text-2xl font-semibold mb-3">Multi-Business Ready</h3>
+          <p class="text-gray-600">Manage multiple stores or businesses from one account.</p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">💳</div>
+          <h3 class="text-2xl font-semibold mb-3">Fast Checkout</h3>
+          <p class="text-gray-600">Touch-friendly POS with multiple payment options.</p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">📈</div>
+          <h3 class="text-2xl font-semibold mb-3">Powerful Reports</h3>
+          <p class="text-gray-600">Sales by product, staff performance & daily reports.</p>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-3xl hover:shadow-lg transition">
+          <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center mb-6 text-3xl">🔒</div>
+          <h3 class="text-2xl font-semibold mb-3">Secure & Reliable</h3>
+          <p class="text-gray-600">Cloud backup, role-based access, and offline mode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 bg-gray-50">
+    <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold">Simple, transparent pricing</h2>
+        <p class="text-gray-600 mt-4">14 days free • Cancel anytime</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Starter -->
+        <div class="bg-white rounded-3xl p-8 border">
+          <h3 class="font-semibold text-2xl">Starter</h3>
+          <div class="mt-6">
+            <span class="text-5xl font-bold">₦15,000</span>
+            <span class="text-gray-500">/month</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Perfect for single store</p>
+          
+          <ul class="mt-10 space-y-4">
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Basic POS</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Inventory tracking</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Daily reports</li>
+          </ul>
+          <button class="w-full mt-12 py-4 border-2 border-gray-300 rounded-3xl font-semibold hover:bg-gray-50">Get Started</button>
+        </div>
+
+        <!-- Growth - Recommended -->
+        <div class="bg-white rounded-3xl p-8 border-2 border-indigo-600 relative scale-105">
+          <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-bold px-6 py-1.5 rounded-full">MOST POPULAR</div>
+          <h3 class="font-semibold text-2xl">Growth</h3>
+          <div class="mt-6">
+            <span class="text-5xl font-bold">₦35,000</span>
+            <span class="text-gray-500">/month</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">For growing businesses</p>
+          
+          <ul class="mt-10 space-y-4">
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Everything in Starter</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Multi-branch support</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Staff management</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Advanced analytics</li>
+          </ul>
+          <button class="w-full mt-12 py-4 bg-indigo-600 text-white rounded-3xl font-semibold hover:bg-indigo-700">Start Free Trial</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="bg-white rounded-3xl p-8 border">
+          <h3 class="font-semibold text-2xl">Enterprise</h3>
+          <div class="mt-6">
+            <span class="text-5xl font-bold">Custom</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">For large chains</p>
+          
+          <ul class="mt-10 space-y-4">
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Unlimited branches</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Custom integrations</li>
+            <li class="flex items-center gap-3"><span class="text-green-500">✓</span> Dedicated support</li>
+          </ul>
+          <button class="w-full mt-12 py-4 border-2 border-gray-300 rounded-3xl font-semibold hover:bg-gray-50">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-indigo-700 text-white py-20">
+    <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold">Ready to transform your store?</h2>
+      <p class="text-xl text-indigo-200 mt-4 max-w-md mx-auto">
+        Join thousands of Nigerian businesses growing with RetailFlow POS
+      </p>
+      <a href="#" class="inline-block mt-10 px-10 py-5 bg-white text-indigo-700 font-semibold text-xl rounded-3xl hover:bg-gray-100 transition">
+        Start Your Free 14-Day Trial
+      </a>
+      <p class="text-sm text-indigo-300 mt-6">No setup fee • Cancel anytime</p>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-gray-400 py-12 text-center text-sm">
+    © 2026 RetailFlow POS • Built for Nigerian Retail Businesses
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+
+    menuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        hamburgerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6h12v12" />`;
+      } else {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />`;
+      }
+    });
+  </script>
+
+</body>
+</html>
