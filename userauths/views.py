@@ -34,7 +34,7 @@ def RegisterView(request):
                     return redirect('posapp:index')
 
             except Exception as e:
-                messages.error(request, "Registration failed.")
+                messages.error(request, str(e))
                 
                
     else:
