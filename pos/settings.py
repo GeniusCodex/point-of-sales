@@ -103,7 +103,7 @@ DATABASES = {
         'NAME': 'pos_dj8r',
         'USER': 'pos_dj8r_user',
         'PASSWORD': '4LkE4FUC78dVFpSTX4ksAl6IGp8OUeS3',
-        'HOST': 'localhost',
+        'HOST': 'dpg-d86u6cn7f7vs73f3gt7g-a',
         'PORT': '5432',
     }
 }
