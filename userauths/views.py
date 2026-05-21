@@ -29,9 +29,9 @@ def RegisterView(request):
                     user.business = business
                     user.save()
 
-                    login(request, user)
-                    messages.success(request, "Account created successfully!")
-                    return redirect('posapp:index')
+                login(request, user)
+                messages.success(request, "Account created successfully!")
+                return redirect('posapp:index')
 
             except Exception as e:
                 messages.error(request, str(e))
