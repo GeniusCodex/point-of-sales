@@ -29,9 +29,6 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
-SECURE_SSL_REDIRECT = True
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -57,6 +54,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # for django whitenoise
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -66,8 +65,7 @@ MIDDLEWARE = [
      # for django htmx middleware
     'django_htmx.middleware.HtmxMiddleware',
     
-    # for django whitenoise
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    
 ]
 
 ROOT_URLCONF = 'pos.urls'
@@ -93,10 +91,20 @@ WSGI_APPLICATION = 'pos.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
+"""DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}"""
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'pos_dj8r',
+        'USER': 'pos_dj8r_user',
+        'PASSWORD': '4LkE4FUC78dVFpSTX4ksAl6IGp8OUeS3',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
