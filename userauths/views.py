@@ -31,15 +31,7 @@ def RegisterView(request):
 
                 login(request, user)
                 messages.success(request, "Account created successfully!")
-                
-                if request.user.role == "admin":
-                    return redirect("posapp:admin_dashboard")
-
-                elif request.user.role == "manager":
-                    return redirect("posapp:manager_dashboard")
-
-                elif request.user.role == "cashier":
-                    return redirect("posapp:cashier_dashboard")
+                return redirect("posapp:admin_dashboard")
                 
 
             except Exception as e:
